@@ -14,6 +14,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        LearningTrace.record("App didFinishLaunching：进程启动")
         #if DEBUG
         // 集成验证：读取 SDK 版本不需要 AppID，也不会发起微信分享。
         print("WeChat OpenSDK version: \(WXApi.getVersion())")

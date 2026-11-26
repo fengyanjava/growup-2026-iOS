@@ -1,0 +1,46 @@
+iOS 学习实验室
+
+启动方式
+1. 用 Xcode 打开 ios2.xcworkspace（本文件同级），选择 ios2 scheme。
+2. 选择已安装的 iOS 26.2 或更高版本模拟器，点击 Run。
+3. App 默认显示学习目录。原来的两个欢迎页仍在目录底部。
+
+阅读方式
+每次只学一章：先在页面上操作，再打开同名 Swift 文件看实现，最后完成页内练习。
+共用的 LessonViewController 只负责滚动页面和控件创建，初读时可以先跳过。
+所有示例位于 ios2/LearningExamples，目录由 Xcode 自动同步，无需手动添加文件引用。
+
+01 SwiftBasicsViewController
+输入 abc / 0 / 3 / 11，观察 guard 的早退；再看 dailyPoints、map、reduce。
+注意 let 不代表引用对象的属性不能变；第 02 章有对比。
+
+02 TypesObjectsViewController
+先预测 struct 复制和 class 共享引用的结果，再运行验证。
+依次阅读 StudyStage、StudyDescribing、StudyPlan、extension、SwiftNotebook。
+
+03 UIKitBasicsViewController
+对比 UIAction 与 target/action；进入列表读 dataSource 与 delegate。
+关注 push/pop 与 present/dismiss 两套导航方式，以及所选行的数据传递。
+
+04 LayoutAdaptationViewController
+反复切换文本、边距与字体。旋转屏幕，用系统大字体和深色模式检查。
+再对比原生约束 ViewController 与 SnapKit 版本 Second。
+
+05 LifecycleMemoryViewController
+进入子页再返回，在 Xcode 控制台观察 Probe deinit。
+App/Scene/VC 最近事件显示在页面中；deinit 仅打印在控制台。
+切到后台再回前台，查看 Scene 顺序。不要依赖终止回调保存数据。
+循环引用演示用 weak 探针检测存活，并在检测后主动清空闭包，不遗留泄漏。
+示例中的 strongOwner! 是创建后立即捕获、已知非空的实验对象，不可照搬到用户输入。
+
+06 DataNetworkingViewController
+离线样例只模拟延迟和 Data，不发送请求；真实 URL 按钮才使用 URLSession。
+真实服务必须是 HTTPS，返回 {"id":1,"text":"今日灵感"} 结构。
+依次验证成功、解析失败、网络失败、取消、重复点击与返回取消。
+成功后保存，重启 App 再读取；缓存位于应用 UserDefaults 的专用 key。
+界面由 MainActor 更新。小 JSON 在主 actor 解码；大量数据应另设解析服务。
+
+07 EngineeringDebugViewController
+在 debugPoints 的 total 行设置断点，点击按钮，单步后 po total。
+查看当前 Bundle ID、版本、系统和构建配置，再按页内提示检查 Target、签名、Pods 和 Git。
+真机签名、Team 与 Bundle ID 需要使用你自己的开发账号设置。
