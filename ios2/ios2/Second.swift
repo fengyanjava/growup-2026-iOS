@@ -1,11 +1,12 @@
 //
-//  ViewController.swift
+//  Second.swift
 //  ios2
 //
 //  Created by 客户端 on 2026/11/26.
 //
 
 import UIKit
+import SnapKit
 
 class Second: UIViewController {
 
@@ -21,29 +22,40 @@ class Second: UIViewController {
     }
 
     private func buildHomePage() {
+        let content = makeScrollableContent()
+        content.addArrangedSubview(makeWelcomeIcon())
+        content.addArrangedSubview(makeHeading())
+        content.addArrangedSubview(makeInspirationCard())
+        content.addArrangedSubview(makeStartButton())
+        content.addArrangedSubview(makeLabel("每一天，都值得期待", style: .footnote, color: .tertiaryLabel, centered: true))
+    }
+
+    private func makeScrollableContent() -> UIStackView {
         let scrollView = UIScrollView()
         scrollView.alwaysBounceVertical = true
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(scrollView)
 
         let content = UIStackView()
         content.axis = .vertical
         content.spacing = 24
-        content.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(content)
 
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            content.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 40),
-            content.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: 28),
-            content.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -28),
-            content.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -32),
-            content.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -56)
-        ])
+        scrollView.snp.makeConstraints { make in
+            make.top.bottom.equalTo(view.safeAreaLayoutGuide)
+            make.leading.trailing.equalToSuperview()
+        }
 
+        content.snp.makeConstraints { make in
+            // 四边决定滚动内容大小，宽度跟随可视区域，保持仅纵向滚动。
+            make.top.equalTo(scrollView.contentLayoutGuide).offset(40)
+            make.leading.trailing.equalTo(scrollView.contentLayoutGuide).inset(28)
+            make.bottom.equalTo(scrollView.contentLayoutGuide).inset(32)
+            make.width.equalTo(scrollView.frameLayoutGuide).offset(-56)
+        }
+        return content
+    }
+
+    private func makeWelcomeIcon() -> UIView {
         let iconContainer = UIView()
         let icon = UIImageView(image: UIImage(systemName: "sparkles"))
         icon.backgroundColor = accentColor.withAlphaComponent(0.12)
@@ -51,39 +63,39 @@ class Second: UIViewController {
         icon.contentMode = .center
         icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 38, weight: .medium)
         icon.layer.cornerRadius = 26
-        icon.translatesAutoresizingMaskIntoConstraints = false
         iconContainer.addSubview(icon)
-        NSLayoutConstraint.activate([
-            iconContainer.heightAnchor.constraint(equalToConstant: 96),
-            icon.centerXAnchor.constraint(equalTo: iconContainer.centerXAnchor),
-            icon.topAnchor.constraint(equalTo: iconContainer.topAnchor),
-            icon.widthAnchor.constraint(equalToConstant: 96),
-            icon.heightAnchor.constraint(equalToConstant: 96)
-        ])
-        content.addArrangedSubview(iconContainer)
 
+        iconContainer.snp.makeConstraints { make in
+            make.height.equalTo(96)
+        }
+        icon.snp.makeConstraints { make in
+            make.centerX.top.equalToSuperview()
+            make.size.equalTo(96)
+        }
+        return iconContainer
+    }
+
+    private func makeHeading() -> UIStackView {
         let heading = UIStackView(arrangedSubviews: [
             makeLabel("Second 你好，欢迎来到这里", style: .largeTitle, color: .label, centered: true),
             makeLabel("从一个小小的开始，\n发现今天的更多可能。", style: .body, color: .secondaryLabel, centered: true)
         ])
         heading.axis = .vertical
         heading.spacing = 12
-        content.addArrangedSubview(heading)
+        return heading
+    }
 
+    private func makeInspirationCard() -> UIView {
         let card = UIView()
         card.backgroundColor = .secondarySystemGroupedBackground
         card.layer.cornerRadius = 24
         let cardContent = UIStackView()
         cardContent.axis = .vertical
         cardContent.spacing = 18
-        cardContent.translatesAutoresizingMaskIntoConstraints = false
         card.addSubview(cardContent)
-        NSLayoutConstraint.activate([
-            cardContent.topAnchor.constraint(equalTo: card.topAnchor, constant: 24),
-            cardContent.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 24),
-            cardContent.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -24),
-            cardContent.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -24)
-        ])
+        cardContent.snp.makeConstraints { make in
+            make.edges.equalToSuperview().inset(24)
+        }
 
         let dateFormatter = DateFormatter()
         dateFormatter.locale = Locale(identifier: "zh_CN")
@@ -96,8 +108,10 @@ class Second: UIViewController {
         messageLabel.textColor = .secondaryLabel
         messageLabel.numberOfLines = 0
         cardContent.addArrangedSubview(messageLabel)
-        content.addArrangedSubview(card)
+        return card
+    }
 
+    private func makeStartButton() -> UIButton {
         var configuration = UIButton.Configuration.filled()
         configuration.title = "开启今天"
         configuration.image = UIImage(systemName: "arrow.right")
@@ -109,8 +123,7 @@ class Second: UIViewController {
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 18, leading: 24, bottom: 18, trailing: 24)
         startButton.configuration = configuration
         startButton.addTarget(self, action: #selector(startToday), for: .touchUpInside)
-        content.addArrangedSubview(startButton)
-        content.addArrangedSubview(makeLabel("每一天，都值得期待", style: .footnote, color: .tertiaryLabel, centered: true))
+        return startButton
     }
 
     private func makeLabel(_ text: String, style: UIFont.TextStyle, color: UIColor, centered: Bool = false) -> UILabel {
