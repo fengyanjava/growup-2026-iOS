@@ -44,3 +44,9 @@ App/Scene/VC 最近事件显示在页面中；deinit 仅打印在控制台。
 在 debugPoints 的 total 行设置断点，点击按钮，单步后 po total。
 查看当前 Bundle ID、版本、系统和构建配置，再按页内提示检查 Target、签名、Pods 和 Git。
 真机签名、Team 与 Bundle ID 需要使用你自己的开发账号设置。
+
+08 ArticleListViewController / ArticleService
+通过 Alamofire 请求 https://jsonplaceholder.typicode.com/posts，解码为 Article 数组。
+进入页面自动加载，展示文章标题、作者编号与正文；支持下拉刷新和右上角刷新。
+首次加载失败可点击重试；刷新失败保留现有文章，返回目录会取消正在执行的请求。
+依赖由 Podfile 固定版本，首次拉取或依赖变更后在本目录执行 pod install。

@@ -1,20 +1,24 @@
 PODS:
+  - Alamofire (5.12.2)
   - SnapKit (5.7.1)
   - WechatOpenSDK-XCFramework (2.1.0)
 
 DEPENDENCIES:
+  - Alamofire (= 5.12.2)
   - SnapKit (= 5.7.1)
   - WechatOpenSDK-XCFramework (= 2.1.0)
 
 SPEC REPOS:
   trunk:
+    - Alamofire
     - SnapKit
     - WechatOpenSDK-XCFramework
 
 SPEC CHECKSUMS:
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
   SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
   WechatOpenSDK-XCFramework: 2804ce44eb6364cb5772f2b779a83a524cb6eb2b
 
-PODFILE CHECKSUM: 08c1ebdd5a1aed1d8123baf14d6d0a572b47d23a
+PODFILE CHECKSUM: 4d066cf6709af175154ec79ec1e9ad951785f145
 
 COCOAPODS: 1.16.2

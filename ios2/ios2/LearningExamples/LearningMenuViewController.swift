@@ -10,6 +10,7 @@ final class LearningMenuViewController: UITableViewController {
         ("05 · 生命周期与内存", "App / Scene / VC、ARC、weak、循环引用", { LifecycleMemoryViewController() }),
         ("06 · 数据与网络", "Codable、JSON、URLSession、异步、本地保存", { DataNetworkingViewController() }),
         ("07 · 工程与调试", "Target、Bundle ID、签名、断点、日志、Pods、Git", { EngineeringDebugViewController() }),
+        ("08 · 文章列表", "JSONPlaceholder、Alamofire、下拉刷新、失败重试", { ArticleListViewController() }),
         ("原页面 · SnapKit", "Second.swift，保留原来的欢迎页", { Second() }),
         ("原页面 · 原生约束", "ViewController.swift，对比两种布局写法", { ViewController() })
     ]
@@ -30,7 +31,7 @@ final class LearningMenuViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        "按 01 → 07 学习：先操作，再读同名文件中的注释"
+        "按 01 → 08 学习：先操作，再读同名文件中的注释"
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
