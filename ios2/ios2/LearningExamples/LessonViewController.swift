@@ -12,12 +12,15 @@ class LessonViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .never
         let scrollView = UIScrollView()
         scrollView.keyboardDismissMode = .interactive
+        scrollView.contentInsetAdjustmentBehavior = .always
+
         view.addSubview(scrollView)
         contentStack.axis = .vertical
         contentStack.spacing = 16
         scrollView.addSubview(contentStack)
         scrollView.snp.makeConstraints { make in
-            make.edges.equalTo(view.safeAreaLayoutGuide)
+            make.top.leading.trailing.equalTo(view.safeAreaLayoutGuide)
+            make.bottom.equalTo(view)
         }
         contentStack.snp.makeConstraints { make in
             // contentLayoutGuide 决定内容边界，frameLayoutGuide 决定可视宽度。

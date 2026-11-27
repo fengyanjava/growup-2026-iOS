@@ -40,9 +40,7 @@ final class SwiftBasicsViewController: LessonViewController {
             "第 \(index + 1) 天：\(point) 分"
         }
         let total = points.reduce(0) { partial, point in partial + point }
-        let comment: String
-        if total >= 50 { comment = "已经积累了不少进步！" }
-        else { comment = "继续保持！" }
+        let comment = total >= 50 ? "已经积累了不少进步！" : "继续保持！"
         result.text = descriptions.joined(separator: "\n")
             + "\n合计 \(total) 分。\(comment)\n成功运行 \(runCount) 次（var 状态）。"
     }
